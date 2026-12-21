@@ -521,3 +521,156 @@ Befehle verwendet:
 - `show ntp status`
 
 ![NTP-Zeitsynchronisierung](bilder/20.PNG)
+
+## 9. Funktionstests
+
+Nach Abschluss der Konfiguration habe ich verschiedene
+Funktionstests durchgeführt, um die Erreichbarkeit der
+Netzwerkgeräte und die Wirksamkeit der Sicherheitsmaßnahmen
+zu überprüfen.
+
+### 9.1 Überprüfung der Netzwerksegmentierung
+
+Von einem Arbeitsplatz der Personalabteilung habe ich
+die Erreichbarkeit der anderen Abteilungen und der
+gemeinsamen Netzwerkdienste getestet.
+
+![Netzwerksegmentierung](bilder/15.PNG)
+
+#### Weitere Verbindungstests
+
+![Verbindungstests](bilder/15.1.PNG)
+
+Die Kommunikation mit der IT-Abteilung und dem Vertrieb
+wird durch die erweiterten ACLs eingeschränkt.
+Der Zugriff auf die internen und externen Webserver
+bleibt weiterhin möglich.
+
+### 9.2 Überprüfung der Erreichbarkeit aus dem IT-Netzwerk
+
+Die IT-Abteilung benötigt für die Administration und
+Fehlerdiagnose Zugriff auf die verschiedenen Netzwerke.
+
+Mit dem Befehl `ping` habe ich die Erreichbarkeit der
+Arbeitsplatzrechner und der Management-Schnittstelle
+des Switches überprüft.
+
+![Erreichbarkeit aus dem IT-Netzwerk](bilder/16.PNG)
+
+### 9.3 Übersicht der erwarteten Testergebnisse
+
+| Test | Erwartetes Ergebnis |
+|---|---|
+| IT → Personalabteilung | ✅ Erlaubt |
+| IT → Vertrieb | ✅ Erlaubt |
+| IT → Management-VLAN | ✅ Erlaubt |
+| Personalabteilung → IT | ❌ Gesperrt |
+| Personalabteilung → Vertrieb | ❌ Gesperrt |
+| Vertrieb → Personalabteilung | ❌ Gesperrt |
+| Personalabteilung → Management-VLAN | ❌ Gesperrt |
+| Alle Abteilungen → Interner Server | ✅ Erlaubt |
+| Alle Abteilungen → Externer Webserver | ✅ Erlaubt |
+| SSH-Zugriff aus dem IT-Netzwerk | ✅ Erlaubt |
+| SSH-Zugriff aus anderen Abteilungen | ❌ Gesperrt |
+| Interne IP-Telefonie | ✅ Möglich |
+| Automatische IP-Adressvergabe | ✅ Möglich |
+| DNS-Namensauflösung | ✅ Möglich |
+
+## 10. Fehleranalyse und Problemlösung
+
+Während der Umsetzung des Projekts sind verschiedene
+Netzwerkprobleme aufgetreten. Durch eine systematische
+Fehlersuche konnte ich die möglichen Ursachen eingrenzen
+und die Funktion der betroffenen Dienste wiederherstellen.
+
+### 10.1 Probleme bei der DNS-Namensauflösung
+
+**Problem**
+
+Der interne Webserver war über seine IP-Adresse
+192.168.50.10 erreichbar, jedoch nicht über den
+Domainnamen www.firma.test.
+
+**Fehleranalyse**
+
+Zur Eingrenzung des Problems habe ich folgende
+Befehle verwendet:
+
+- `ipconfig /all`
+- `ping 192.168.50.10`
+- `nslookup www.firma.test`
+
+Die IP-Konfiguration war korrekt und der DNS-Server
+erreichbar. Die Namensauflösung lieferte jedoch die
+Fehlermeldung „Non-existent domain“.
+
+**Lösung**
+
+Ich habe die DNS-Einträge überprüft und den DNS-Dienst
+neu gestartet. Anschließend konnte der Domainname
+erfolgreich aufgelöst werden.
+
+### 10.2 Erreichbarkeit des Management-VLANs
+
+**Problem**
+
+Die Management-IP-Adresse des Switches SW1
+(192.168.99.2) war vom IT-Arbeitsplatz aus nicht
+erreichbar.
+
+**Fehleranalyse**
+
+Mit folgenden Befehlen habe ich die Konfiguration
+und den Betriebszustand überprüft:
+
+- `show vlan brief`
+- `show ip interface brief`
+- `show interfaces trunk`
+- `show spanning-tree vlan 99`
+
+Dabei stellte ich fest, dass die virtuelle
+VLAN-Schnittstelle den Zustand „up/down“ aufwies.
+
+**Lösung**
+
+Nach der Überprüfung der VLAN-, Trunk- und
+Spanning-Tree-Konfiguration wurde die virtuelle
+Schnittstelle erneut überprüft und die Verbindung
+erfolgreich hergestellt.
+
+### 10.3 Registrierungsprobleme bei der IP-Telefonie
+
+**Problem**
+
+Zwei IP-Telefone der Personalabteilung erhielten
+keine Durchwahlnummern mehr.
+
+**Fehleranalyse**
+
+Ich habe die DHCP-Adressvergabe, die Voice-VLAN-
+Konfiguration und die Port-Security-Einstellungen
+untersucht.
+
+Dazu habe ich folgende Befehle verwendet:
+
+- `show ip dhcp binding`
+- `show cdp neighbors`
+- `show port-security`
+- `show port-security address`
+- `show interfaces switchport`
+
+Beide Telefone wurden vom Switch erkannt, hatten
+jedoch keine entsprechenden DHCP-Einträge.
+
+**Lösung**
+
+Zur Eingrenzung der Ursache habe ich Port Security
+an den betroffenen Schnittstellen vorübergehend
+deaktiviert und die IP-Telefone neu gestartet.
+
+Anschließend erhielten beide Telefone wieder ihre
+Durchwahlnummern 1005 und 1006.
+
+Da beide Maßnahmen gemeinsam durchgeführt wurden,
+konnte die genaue Ursache nicht eindeutig bestimmt
+werden.
