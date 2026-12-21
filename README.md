@@ -95,3 +95,82 @@ eingerichtet.
 | Fa0/5 - Fa0/6 | Vertrieb | 30, 40 |
 | Fa0/7 | Interner Server | 50 |
 | Fa0/24 | Trunk zum Router | 10, 20, 30, 40, 50, 99 |
+## 5. Netzwerkdienste
+
+Im Unternehmensnetzwerk habe ich verschiedene Netzwerkdienste
+eingerichtet, um die Verwaltung der Endgeräte zu vereinfachen
+und die interne Kommunikation zu ermöglichen.
+
+### 5.1 DHCP – Dynamische IP-Adressvergabe
+
+Der Router R1 übernimmt die Funktion des DHCP-Servers.
+Für jedes Abteilungsnetz und das Sprach-VLAN wurde ein
+eigener DHCP-Pool eingerichtet.
+
+| DHCP-Pool | Netzwerk | Standardgateway |
+|---|---|---|
+| IT | 192.168.10.0/24 | 192.168.10.1 |
+| HR | 192.168.20.0/24 | 192.168.20.1 |
+| SALES | 192.168.30.0/24 | 192.168.30.1 |
+| VOICE | 192.168.40.0/24 | 192.168.40.1 |
+
+Die ersten zehn IP-Adressen jedes Subnetzes wurden von
+der automatischen Vergabe ausgeschlossen und für statische
+Zuweisungen reserviert.
+
+Die Arbeitsplatzrechner erhalten automatisch ihre
+IP-Adresse, Subnetzmaske, das Standardgateway und die
+Adresse des DNS-Servers.
+
+### 5.2 DNS – Namensauflösung
+
+Auf dem internen Server SRV-01 habe ich einen DNS-Dienst
+eingerichtet, damit die Mitarbeiter Webseiten über
+Domainnamen aufrufen können.
+
+| Domainname | IP-Adresse | Funktion |
+|---|---|---|
+| www.firma.test | 192.168.50.10 | Internes Firmenintranet |
+| www.internet.test | 198.51.100.10 | Simulierte externe Webseite |
+
+Die Namensauflösung wurde mit den Befehlen `nslookup`
+und `ping` überprüft.
+
+### 5.3 HTTP – Webdienste
+
+Für das Unternehmen habe ich eine einfache Intranetseite
+erstellt und auf dem internen Webserver bereitgestellt.
+
+Zusätzlich wurde ein externer Webserver eingerichtet,
+um den Internetzugang und die Funktion von NAT/PAT
+zu testen.
+
+- Internes Intranet: http://www.firma.test
+- Externe Testseite: http://www.internet.test
+
+### 5.4 VoIP – IP-Telefonie
+
+Für die interne Kommunikation habe ich auf dem Router R1
+Cisco CallManager Express (CME) konfiguriert.
+
+Jeder Arbeitsplatz verfügt über ein IP-Telefon vom Typ
+Cisco 7960 und einen angeschlossenen Arbeitsplatzrechner.
+
+Die Sprachkommunikation erfolgt über ein separates
+Voice-VLAN (VLAN 40).
+
+| Abteilung | IP-Telefon | Durchwahl |
+|---|---|---|
+| IT | IT-Phone1 | 1004 |
+| IT | IT-Phone2 | 1003 |
+| Personalabteilung | HR-Phone1 | 1005 |
+| Personalabteilung | HR-Phone2 | 1006 |
+| Vertrieb | Vertrieb-Phone1 | 1002 |
+| Vertrieb | Vertrieb-Phone2 | 1001 |
+
+Über die DHCP-Option 150 erhalten die IP-Telefone
+die Adresse des TFTP-Servers, von dem sie ihre
+Konfigurationsdateien beziehen.
+
+Die Zuordnung der Durchwahlnummern erfolgt anhand
+der MAC-Adressen der IP-Telefone.
