@@ -208,7 +208,15 @@ Die interne Webseite ist über den Domainnamen
 `www.firma.test` erreichbar und stellt den Mitarbeitern
 Informationen über die verschiedenen Abteilungen bereit.
 
-![Firmenintranet](bilder/02.PNG)
+![Firmenintranet](bilder/03.PNG)
+
+#### Überprüfung des HTTP-Dienstes
+
+Die folgende Abbildung zeigt den erfolgreichen Aufruf
+der externen Webseite über den Browser eines
+Arbeitsplatzrechners.
+
+![HTTP-Webdienst](bilder/02.PNG)
 
 ### 5.4 VoIP – IP-Telefonie
 
