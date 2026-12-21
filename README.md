@@ -174,3 +174,121 @@ Konfigurationsdateien beziehen.
 
 Die Zuordnung der Durchwahlnummern erfolgt anhand
 der MAC-Adressen der IP-Telefone.
+## 6. Netzwerksicherheit
+
+Um das Unternehmensnetzwerk vor unbefugten Zugriffen zu
+schützen, habe ich verschiedene Sicherheitsmaßnahmen auf
+Layer 2 und Layer 3 implementiert.
+
+### 6.1 SSH – Sichere Fernverwaltung
+
+Für die sichere Fernverwaltung des Routers R1 und des
+Switches SW1 habe ich SSH Version 2 eingerichtet.
+
+Folgende Sicherheitsmaßnahmen wurden umgesetzt:
+
+- Verschlüsselte Fernverwaltung über SSH
+- Deaktivierung des Telnet-Zugriffs
+- Lokale Benutzerauthentifizierung
+- Beschränkung auf drei Authentifizierungsversuche
+- Automatische Abmeldung nach fünf Minuten Inaktivität
+- Beschränkung des administrativen Zugriffs auf die IT-Abteilung
+
+Für die Verwaltung der Netzwerkgeräte wurde ein separates
+Management-VLAN (VLAN 99) eingerichtet.
+
+| Gerät | Management-IP | Protokoll |
+|---|---|---|
+| R1 | 192.168.99.1 | SSH |
+| SW1 | 192.168.99.2 | SSH |
+
+### 6.2 ACLs – Zugriffskontrolllisten
+
+Zur Kontrolle des Netzwerkverkehrs habe ich Standard-ACLs
+und erweiterte ACLs konfiguriert.
+
+Eine Standard-ACL beschränkt den SSH-Zugriff auf Geräte
+aus dem IT-Netzwerk.
+
+Erweiterte ACLs regeln die Kommunikation zwischen den
+verschiedenen Abteilungen.
+
+#### Zugriffsrichtlinien
+
+| Quelle | IT | HR | Vertrieb | Server | Management |
+|---|---|---|---|---|---|
+| IT | Erlaubt | Erlaubt | Erlaubt | Erlaubt | Erlaubt |
+| HR | Gesperrt | Erlaubt | Gesperrt | Erlaubt | Gesperrt |
+| Vertrieb | Gesperrt | Gesperrt | Erlaubt | Erlaubt | Gesperrt |
+
+Die Tabelle beschreibt die vorgesehenen Zugriffsrechte
+für neu initiierte Verbindungen.
+
+Die IT-Abteilung kann zur Fehlerdiagnose die Rechner
+der anderen Abteilungen erreichen. Entsprechende
+ICMP-Antworten und TCP-Rückmeldungen werden zugelassen.
+
+Die Personalabteilung und der Vertrieb haben weiterhin
+Zugriff auf die gemeinsamen Netzwerkdienste und das
+simulierte Internet.
+
+### 6.3 Port Security
+
+Um den Anschluss nicht autorisierter Geräte einzuschränken,
+habe ich Port Security auf den Access-Ports des Switches
+aktiviert.
+
+| Switch-Port | Maximale MAC-Einträge | Verletzungsmodus |
+|---|---|---|
+| Fa0/1 – Fa0/6 | 3 | Restrict |
+| Fa0/7 | 1 | Restrict |
+
+Durch die Funktion Sticky MAC lernt der Switch die
+MAC-Adressen der angeschlossenen Geräte automatisch.
+
+Für die Arbeitsplätze wurden bis zu drei sichere
+MAC-Einträge zugelassen, da sich ein IP-Telefon und
+ein Computer denselben Switch-Port teilen und das
+Telefon in mehreren VLANs gelernt werden kann.
+
+Im Modus Restrict werden unzulässige Datenframes
+verworfen und Sicherheitsverletzungen gezählt,
+während der Port aktiv bleibt.
+
+### 6.4 PortFast und BPDU Guard
+
+Auf den Endgeräteanschlüssen des Switches habe ich
+PortFast und BPDU Guard aktiviert.
+
+- PortFast ermöglicht die schnelle Aktivierung der
+  Datenweiterleitung an Endgeräteanschlüssen.
+- BPDU Guard schützt das Netzwerk vor unerwarteten
+  Spanning-Tree-Nachrichten.
+
+Empfängt ein geschützter Port eine BPDU, wird dieser
+automatisch in den Zustand Err-Disabled versetzt.
+
+Diese Sicherheitsmaßnahme reduziert das Risiko von
+Netzwerkschleifen durch zusätzlich angeschlossene Switches.
+
+### 6.5 DHCP Snooping
+
+Zum Schutz vor nicht autorisierten DHCP-Servern habe ich
+DHCP Snooping auf dem Switch SW1 eingerichtet.
+
+DHCP Snooping wurde für die VLANs 10, 20, 30 und 40
+aktiviert.
+
+| Schnittstelle | Funktion | Vertrauensstatus |
+|---|---|---|
+| Fa0/1 – Fa0/6 | Arbeitsplätze und IP-Telefone | Untrusted |
+| Fa0/7 | Interner Server | Untrusted |
+| Fa0/24 | Verbindung zum DHCP-Router | Trusted |
+
+Da der Router R1 die IP-Adressen vergibt, wurde
+ausschließlich der Trunk-Port Fa0/24 als vertrauenswürdig
+konfiguriert.
+
+Die DHCP-Snooping-Binding-Tabelle enthält Informationen
+über IP-Adressen, MAC-Adressen, VLANs und die zugehörigen
+Switch-Ports.
