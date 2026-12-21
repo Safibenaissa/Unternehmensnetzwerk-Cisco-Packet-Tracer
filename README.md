@@ -87,6 +87,10 @@ separates Voice-VLAN.
 | Personalabteilung | 1005, 1006 |
 | Vertrieb | 1001, 1002 |
 
+Die folgende Abbildung zeigt den Rufaufbau zwischen
+der IT-Abteilung (1004) und der Personalabteilung (1006).
+
+
 ![VoIP-Kommunikation](bilder/11.PNG)
 
 <details>
@@ -100,6 +104,9 @@ separates Voice-VLAN.
 
 ### DNS-Namensauflösung
 ![DNS](bilder/04.PNG)
+### Internes Firmenintranet
+
+![Firmenintranet](bilder/03.PNG)
 
 </details>
 
@@ -175,9 +182,9 @@ eine gemeinsame externe IPv4-Adresse verwenden.
 
 ## 6. Netzwerküberwachung
 
-Mit Syslog und NTP habe ich eine zentrale Protokollierung
-und Zeitsynchronisierung eingerichtet, um Netzwerkereignisse
-besser nachvollziehen zu können.
+Der Router R1 übermittelt seine Ereignismeldungen an
+den zentralen Syslog-Server SRV-01 und synchronisiert
+seine Systemzeit über NTP.
 
 ![Syslog](bilder/19.PNG)
 
@@ -197,12 +204,17 @@ Verbindungs- und Zugriffstests durchgeführt.
 <summary>Ergebnisse der Verbindungstests anzeigen</summary>
 
 ### Netzwerksegmentierung
+
+Vom Arbeitsplatz der Vertriebsabteilung habe ich die
+Erreichbarkeit der anderen Abteilungen getestet.
+
+Der Zugriff auf die Arbeitsplatzrechner der IT- und
+Personalabteilung wird blockiert, während die internen
+und externen Webserver erreichbar bleiben.
+
 ![Verbindungstest](bilder/15.PNG)
 
 ![Weitere Verbindungstests](bilder/15.1.PNG)
-
-### Erreichbarkeit aus dem IT-Netzwerk
-![IT-Zugriff](bilder/16.PNG)
 
 </details>
 
