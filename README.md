@@ -403,3 +403,63 @@ Switch-Ports.
 #### Überprüfung der DHCP-Snooping-Binding-Tabelle
 
 ![DHCP Snooping](bilder/10.PNG)
+
+## 7. Internetanbindung und NAT/PAT
+
+Zur Simulation eines Internetzugangs habe ich das
+Unternehmensnetzwerk um einen ISP-Router und einen
+externen Webserver erweitert.
+
+### 7.1 WAN-Konfiguration
+
+Die Verbindung zwischen dem Unternehmensrouter R1 und
+dem Internetanbieter erfolgt über ein separates
+IPv4-Subnetz mit einer /30-Subnetzmaske.
+
+| Gerät | Schnittstelle | IP-Adresse |
+|---|---|---|
+| Unternehmensrouter R1 | Fa0/1 | 203.0.113.2/30 |
+| ISP-Router | Fa0/0 | 203.0.113.1/30 |
+| ISP-Router | Fa0/1 | 198.51.100.1/24 |
+| Externer Webserver | Fa0 | 198.51.100.10/24 |
+
+### 7.2 Standardroute
+
+Damit der Unternehmensrouter externe Netzwerke erreichen
+kann, habe ich eine statische Standardroute eingerichtet.
+
+    ip route 0.0.0.0 0.0.0.0 203.0.113.1
+
+Datenpakete, für die keine spezifischere Route vorhanden
+ist, werden an den ISP-Router weitergeleitet.
+
+### 7.3 NAT Overload (PAT)
+
+Durch die Konfiguration von PAT (Port Address Translation)
+können mehrere Arbeitsplatzrechner gleichzeitig eine
+gemeinsame externe IPv4-Adresse nutzen.
+
+| Abteilung | Privates Netzwerk | Externe IP-Adresse |
+|---|---|---|
+| IT | 192.168.10.0/24 | 203.0.113.2 |
+| Personalabteilung (HR)| 192.168.20.0/24 | 203.0.113.2 |
+| Vertrieb | 192.168.30.0/24 | 203.0.113.2 |
+
+Die Standard-ACL 15 legt fest, welche internen Netzwerke
+für die Adressübersetzung berücksichtigt werden.
+
+#### Überprüfung der NAT-Übersetzungen
+
+Mit den Befehlen `show ip nat translations` und
+`show ip nat statistics` habe ich die Adressübersetzungen
+auf dem Unternehmensrouter überprüft.
+
+![NAT-Übersetzungen](bilder/01.PNG)
+
+### 7.4 Überprüfung der Internetverbindung
+
+Der erfolgreiche Aufruf der externen Webseite
+`www.internet.test` bestätigt die Erreichbarkeit des
+externen Webservers über die simulierte Internetverbindung.
+
+![Externe Webseite](bilder/02.PNG)
