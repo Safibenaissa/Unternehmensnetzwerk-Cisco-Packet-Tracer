@@ -63,6 +63,13 @@ zugewiesen.
 | 50 | Servernetzwerk | 192.168.50.0/24 | 192.168.50.1 |
 | 99 | Netzwerkverwaltung | 192.168.99.0/24 | 192.168.99.1 |
 
+#### Überprüfung der VLAN-Konfiguration
+
+Mit dem Befehl `show vlan brief` habe ich die erstellten
+VLANs und die Zuordnung der Switch-Ports überprüft.
+
+![VLAN-Konfiguration](bilder/06.PNG)
+
 ### 4.2 Statische IP-Adressen
 
 | Gerät | IP-Adresse | Funktion |
@@ -86,6 +93,21 @@ Für jedes VLAN wurde auf dem Router eine eigene
 Subschnittstelle mit der entsprechenden Gateway-Adresse
 eingerichtet.
 
+#### Trunk-Konfiguration
+
+Die folgende Abbildung zeigt die aktive Trunk-Verbindung
+zwischen SW1 und R1 sowie die zugelassenen VLANs.
+
+![Trunk-Konfiguration](bilder/07.PNG)
+
+#### Überprüfung der Subschnittstellen
+
+Mit dem Befehl `show ip interface brief` habe ich
+die IP-Adressen und den Betriebszustand der
+Subschnittstellen überprüft.
+
+![Inter-VLAN-Routing](bilder/08.PNG)
+
 ### 4.4 Portzuordnung
 
 | Switch-Port | Zuordnung | VLAN |
@@ -95,6 +117,16 @@ eingerichtet.
 | Fa0/5 - Fa0/6 | Vertrieb | 30, 40 |
 | Fa0/7 | Interner Server | 50 |
 | Fa0/24 | Trunk zum Router | 10, 20, 30, 40, 50, 99 |
+
+<details>
+<summary>📷 Routingtabelle anzeigen</summary>
+
+Die Routingtabelle zeigt die direkt verbundenen Netzwerke
+und die konfigurierte Standardroute zum Internetanbieter.
+
+![Routingtabelle](bilder/05.PNG)
+
+</details>
 ## 5. Netzwerkdienste
 
 Im Unternehmensnetzwerk habe ich verschiedene Netzwerkdienste
