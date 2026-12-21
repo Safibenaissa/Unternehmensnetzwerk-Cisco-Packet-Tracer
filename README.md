@@ -286,6 +286,14 @@ Management-VLAN (VLAN 99) eingerichtet.
 | R1 | 192.168.99.1 | SSH |
 | SW1 | 192.168.99.2 | SSH |
 
+#### Erfolgreicher SSH-Zugriff aus der IT-Abteilung
+
+![SSH-Zugriff](bilder/12.PNG)
+
+#### Verweigerter Zugriff aus der Personalabteilung
+
+![Zugriff verweigert](bilder/13.PNG)
+
 ### 6.2 ACLs – Zugriffskontrolllisten
 
 Zur Kontrolle des Netzwerkverkehrs habe ich Standard-ACLs
@@ -316,6 +324,13 @@ Die Personalabteilung und der Vertrieb haben weiterhin
 Zugriff auf die gemeinsamen Netzwerkdienste und das
 simulierte Internet.
 
+#### Überprüfung der Zugriffskontrolllisten
+
+Die folgende Abbildung zeigt die konfigurierten ACLs
+und die zugehörigen Trefferzähler.
+
+![Zugriffskontrolllisten](bilder/14.PNG)
+
 ### 6.3 Port Security
 
 Um den Anschluss nicht autorisierter Geräte einzuschränken,
@@ -339,6 +354,10 @@ Im Modus Restrict werden unzulässige Datenframes
 verworfen und Sicherheitsverletzungen gezählt,
 während der Port aktiv bleibt.
 
+#### Überprüfung der Port Security
+
+![Port Security](bilder/17.PNG)
+
 ### 6.4 PortFast und BPDU Guard
 
 Auf den Endgeräteanschlüssen des Switches habe ich
@@ -354,6 +373,10 @@ automatisch in den Zustand Err-Disabled versetzt.
 
 Diese Sicherheitsmaßnahme reduziert das Risiko von
 Netzwerkschleifen durch zusätzlich angeschlossene Switches.
+
+#### Überprüfung von PortFast und BPDU Guard
+
+![BPDU Guard](bilder/18.PNG)
 
 ### 6.5 DHCP Snooping
 
@@ -376,3 +399,7 @@ konfiguriert.
 Die DHCP-Snooping-Binding-Tabelle enthält Informationen
 über IP-Adressen, MAC-Adressen, VLANs und die zugehörigen
 Switch-Ports.
+
+#### Überprüfung der DHCP-Snooping-Binding-Tabelle
+
+![DHCP Snooping](bilder/10.PNG)
