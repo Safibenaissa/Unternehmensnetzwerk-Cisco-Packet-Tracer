@@ -25,3 +25,23 @@ bereitzustellen.
 - Absicherung des Netzwerks durch ACLs
 - Sichere Fernverwaltung über SSH
 - Simulation eines Internetzugangs mit NAT/PAT
+
+## 3. Netzwerktopologie
+
+Die folgende Abbildung zeigt die gesamte Netzwerkstruktur
+des Unternehmens mit den verschiedenen Abteilungen,
+den zentralen Netzwerkdiensten und der simulierten
+Internetanbindung.
+
+![Netzwerktopologie](bilder/22-Netzwerktopologie.png)
+
+### Verwendete Netzwerkkomponenten
+
+| Gerät | Modell | Anzahl |
+|---|---|---:|
+| Unternehmensrouter | Cisco 2811 | 1 |
+| ISP-Router | Cisco 2811 | 1 |
+| Switch | Cisco 2960 | 1 |
+| Arbeitsplatzrechner | PC-PT | 6 |
+| IP-Telefone | Cisco 7960 | 6 |
+| Server | Server-PT | 2 |
