@@ -13,7 +13,7 @@ Netzwerkdiensten, IT-Sicherheit und systematischer Fehlersuche.
 Das vollständige Netzwerkprojekt kann heruntergeladen
 und mit Cisco Packet Tracer geöffnet werden.
 
-[📂 Projekt herunterladen](./projekt/Unternehmensnetzwerk.pkt)
+[📂 Projekt herunterladen](Projekt/Unternehmensnetzwerk.pkt?raw=true)
 
 ## 1. Netzwerktopologie
 
