@@ -463,3 +463,61 @@ Der erfolgreiche Aufruf der externen Webseite
 externen Webservers über die simulierte Internetverbindung.
 
 ![Externe Webseite](bilder/02.PNG)
+
+## 8. Netzwerküberwachung
+
+Für die zentrale Überwachung der Netzwerkgeräte habe ich
+die Dienste Syslog und NTP auf dem internen Server
+SRV-01 eingerichtet.
+
+| Dienst | Server-IP | Protokoll | Port |
+|---|---|---|---|
+| Syslog | 192.168.50.10 | UDP | 514 |
+| NTP | 192.168.50.10 | UDP | 123 |
+
+### 8.1 Syslog – Zentrale Protokollierung
+
+Mithilfe von Syslog werden Ereignismeldungen der
+Netzwerkgeräte zentral auf dem Server gesammelt.
+
+Dadurch lassen sich unter anderem folgende Ereignisse
+nachvollziehen:
+
+- Änderungen des Schnittstellenstatus
+- Verbindungsunterbrechungen
+- Konfigurationsänderungen
+- Sicherheitsverletzungen
+
+#### Überprüfung der Syslog-Funktion
+
+Zum Testen der Konfiguration habe ich eine temporäre
+Loopback-Schnittstelle auf dem Router erstellt und
+deren Status geändert.
+
+Die entsprechenden Ereignismeldungen wurden erfolgreich
+an den Syslog-Server übertragen.
+
+![Syslog-Protokollierung](bilder/19.PNG)
+
+### 8.2 NTP – Zeitsynchronisierung
+
+Das Network Time Protocol (NTP) ermöglicht die
+Synchronisierung der Systemzeit von Netzwerkgeräten.
+
+Als zentralen Zeitserver habe ich SRV-01 mit der
+IP-Adresse 192.168.50.10 verwendet.
+
+Eine einheitliche Systemzeit ist besonders wichtig,
+um Netzwerkereignisse zeitlich korrekt zuzuordnen
+und die Fehlersuche zu erleichtern.
+
+#### Überprüfung der Zeitsynchronisierung
+
+Zur Überprüfung der NTP-Konfiguration habe ich folgende
+Befehle verwendet:
+
+- `show clock`
+- `show ntp associations`
+- `show ntp status`
+
+![NTP-Zeitsynchronisierung](bilder/20.PNG)
