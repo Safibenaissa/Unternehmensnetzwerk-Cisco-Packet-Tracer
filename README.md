@@ -33,7 +33,7 @@ des Unternehmens mit den verschiedenen Abteilungen,
 den zentralen Netzwerkdiensten und der simulierten
 Internetanbindung.
 
-![Netzwerktopologie](bilder/22-Netzwerktopologie.png)
+![Netzwerktopologie](bilder/22.png)
 
 ### Verwendete Netzwerkkomponenten
 
