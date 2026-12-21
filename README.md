@@ -8,6 +8,13 @@ Netzwerkdiensten, IT-Sicherheit und systematischer Fehlersuche.
 **Technologien:** Cisco Packet Tracer · VLAN · 802.1Q · DHCP · DNS · VoIP · SSH · ACL · NAT/PAT · NTP · Syslog
 
 ---
+## 📥 Projektdatei
+
+Das vollständige Netzwerkprojekt kann heruntergeladen
+und mit Cisco Packet Tracer geöffnet werden.
+
+[📂 Cisco-Packet-Tracer-Projekt herunterladen](projekt/Unternehmensnetzwerk.pkt)
+
 
 ## 1. Netzwerktopologie
 
