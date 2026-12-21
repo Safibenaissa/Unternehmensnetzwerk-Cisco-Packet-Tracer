@@ -15,6 +15,17 @@ und mit Cisco Packet Tracer geöffnet werden.
 
 [📂 Projekt herunterladen](Projekt/Unternehmensnetzwerk.pkt?raw=true)
 
+## ⚙️ Gerätekonfigurationen
+
+Die Konfigurationen der einzelnen Netzwerkgeräte
+können direkt eingesehen werden.
+
+| Gerät | Funktion | Konfiguration |
+|---|---|---|
+| R1 | Unternehmensrouter | [Anzeigen](Konfigurationen/R1.txt) |
+| SW1 | Unternehmensswitch | [Anzeigen](Konfigurationen/SW1.txt) |
+| ISP | Internetanbieter | [Anzeigen](Konfigurationen/ISP.txt) |
+
 ## 1. Netzwerktopologie
 
 Das Netzwerk besteht aus zwei Routern, einem Switch,
