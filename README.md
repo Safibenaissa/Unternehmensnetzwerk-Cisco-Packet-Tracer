@@ -113,7 +113,7 @@ Subschnittstellen überprüft.
 | Switch-Port | Zuordnung | VLAN |
 |---|---|---|
 | Fa0/1 - Fa0/2 | IT-Abteilung | 10, 40 |
-| Fa0/3 - Fa0/4 | Personalabteilung | 20, 40 |
+| Fa0/3 - Fa0/4 | Personalabteilung (HR) | 20, 40 |
 | Fa0/5 - Fa0/6 | Vertrieb | 30, 40 |
 | Fa0/7 | Interner Server | 50 |
 | Fa0/24 | Trunk zum Router | 10, 20, 30, 40, 50, 99 |
@@ -153,6 +153,22 @@ Zuweisungen reserviert.
 Die Arbeitsplatzrechner erhalten automatisch ihre
 IP-Adresse, Subnetzmaske, das Standardgateway und die
 Adresse des DNS-Servers.
+#### Überprüfung der DHCP-Konfiguration
+
+Die folgende Abbildung zeigt die automatisch vergebenen
+IP-Adressen der Arbeitsplatzrechner und IP-Telefone.
+
+![DHCP-Adressvergabe](bilder/09.PNG)
+
+<details>
+<summary>IP-Konfiguration eines Arbeitsplatzrechners anzeigen</summary>
+
+Mit dem Befehl `ipconfig /all` habe ich die automatisch
+zugewiesenen Netzwerkparameter überprüft.
+
+![IP-Konfiguration](bilder/21.PNG)
+
+</details>
 
 ### 5.2 DNS – Namensauflösung
 
@@ -168,6 +184,13 @@ Domainnamen aufrufen können.
 Die Namensauflösung wurde mit den Befehlen `nslookup`
 und `ping` überprüft.
 
+ #### Überprüfung der Namensauflösung
+
+Mit dem Befehl `nslookup` habe ich die Namensauflösung
+der internen und externen Webseite getestet.
+
+![DNS-Namensauflösung](bilder/04.PNG)
+
 ### 5.3 HTTP – Webdienste
 
 Für das Unternehmen habe ich eine einfache Intranetseite
@@ -179,6 +202,13 @@ zu testen.
 
 - Internes Intranet: http://www.firma.test
 - Externe Testseite: http://www.internet.test
+#### Internes Firmenintranet
+
+Die interne Webseite ist über den Domainnamen
+`www.firma.test` erreichbar und stellt den Mitarbeitern
+Informationen über die verschiedenen Abteilungen bereit.
+
+![Firmenintranet](bilder/02.PNG)
 
 ### 5.4 VoIP – IP-Telefonie
 
@@ -195,8 +225,8 @@ Voice-VLAN (VLAN 40).
 |---|---|---|
 | IT | IT-Phone1 | 1004 |
 | IT | IT-Phone2 | 1003 |
-| Personalabteilung | HR-Phone1 | 1005 |
-| Personalabteilung | HR-Phone2 | 1006 |
+| Personalabteilung (HR) | HR-Phone1 | 1005 |
+| Personalabteilung (HR) | HR-Phone2 | 1006 |
 | Vertrieb | Vertrieb-Phone1 | 1002 |
 | Vertrieb | Vertrieb-Phone2 | 1001 |
 
@@ -206,6 +236,20 @@ Konfigurationsdateien beziehen.
 
 Die Zuordnung der Durchwahlnummern erfolgt anhand
 der MAC-Adressen der IP-Telefone.
+
+#### Überprüfung der IP-Telefonie
+
+Zur Überprüfung der internen Kommunikation habe ich
+ein Telefongespräch zwischen der IT-Abteilung und
+der Personalabteilung durchgeführt.
+
+| Teilnehmer | Abteilung | Durchwahl |
+|---|---|---|
+| Anrufer | IT | 1004 |
+| Empfänger | Personalabteilung (HR) | 1006 |
+
+![VoIP-Telefongespräch](bilder/11.PNG)
+
 ## 6. Netzwerksicherheit
 
 Um das Unternehmensnetzwerk vor unbefugten Zugriffen zu
